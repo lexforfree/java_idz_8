@@ -30,9 +30,14 @@
    jar cvfm speedtest-cli.jar Manifest.txt -C target/classes .
    ```
 
-4. Запустите приложение:
+4.1. Запустите приложение:
    ```bash
    java -jar speedtest-cli.jar
+   ```
+
+4.2. Альтернативное использование (без cli):
+   ```bash
+   java -jar speedtest-cli.jar --test-file-url http://82.22.174.18:8000/10MB.bin
    ```
 
 ## Использование
@@ -75,12 +80,12 @@ SpeedTest speedTest = new SpeedTest("https://ваш_сервер/10MB.bin");
 
 2. Запустите сервер:
    ```bash
-   python3 server.py
+   docker compose up -d
    ```
 
 3. В другом терминале запустите тест:
    ```bash
-   java -jar speedtest-cli.jar --test-file-url http://localhost:8000/10MB.bin
+   java -jar speedtest-cli.jar --test-file-url http://82.22.174.18:8000/10MB.bin
    ```
 
 ## Структура проекта
@@ -94,11 +99,3 @@ speedtest-server/
 ├── server.py         # Простой HTTP-сервер для тестов
 └── Dockerfile        # Конфигурация Docker для сервера
 ```
-
-## Лицензия
-
-MIT License
-
-## Автор
-
-[Ваше имя]
